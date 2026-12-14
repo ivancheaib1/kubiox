@@ -1,0 +1,205 @@
+/* Tipografía de marca: Archivo (la misma de la landing), servida desde la propia app para que se vea
+   igual en todos los dispositivos y funcione sin conexión. Fuente variable, pesos 400-800. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Sistema de tema del editor — Etapa 1 (SketchUp claro).
+   Regla del proyecto: ningún color hardcodeado nuevo en el CSS del editor;
+   usar siempre var(--su-*). Preparado para un futuro [data-theme="dark"]. */
+:root {
+  --su-bg:            #f4f5f6;
+  --su-panel:         #ffffff;
+  --su-panel-2:       #f0f1f2;
+  --su-border:        #d6d9dc;
+  --su-border-strong: #b9bec3;
+  --su-text:          #3c3c3c;
+  --su-text-dim:      #6b6b6b;
+  --su-text-faint:    #9aa0a6;
+  --su-accent:        #2b7fc4;
+  --su-accent-soft:   #e7f1fb;
+  --su-danger:        #d14b3d;
+  --su-guide:         #c026a3;   /* líneas/puntos guía del Metro (B4) */
+  --su-ok:            #2e7d32;
+  --su-shadow:        0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+  --su-shadow-float:  0 6px 20px rgba(0,0,0,.14);
+  --su-radius:        8px;
+  --su-tap:           44px;
+  --su-rail-w:  56px;   /* ancho del rail de herramientas */
+  --su-tray-w:  360px;  /* ancho de la bandeja derecha en desktop */
+  --su-z-overlay: 30;   /* rail, navegación, barra contextual */
+  --su-z-tray:    40;   /* bandeja */
+  --su-z-modal:   50;   /* modales (ya usan 50 hoy) */
+}
+
+/* Diseñá con IA: degradado que se mueve (botón, ventana y tarjetas elegidas). */
+:root { --ai-gradient: linear-gradient(120deg, #7c3aed, #2563eb, #db2777, #7c3aed); }
+@keyframes ai-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Modo oscuro (Configuración → Apariencia, o automático según el sistema).
+   <html data-theme="dark"> lo pone stores/settings.js. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --su-bg:            #15171a;
+  --su-panel:         #1e2125;
+  --su-panel-2:       #272b30;
+  --su-border:        #353a40;
+  --su-border-strong: #4a5058;
+  --su-text:          #e6e8eb;
+  --su-text-dim:      #a6adb5;
+  --su-text-faint:    #737b84;
+  --su-accent:        #4ea1e8;
+  --su-accent-soft:   #1d3449;
+  --su-danger:        #ef6b5e;
+  --su-guide:         #e45fc6;
+  --su-ok:            #5cc06a;
+  --su-shadow:        0 1px 3px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.4);
+  --su-shadow-float:  0 8px 24px rgba(0,0,0,.55);
+}
+:root[data-theme="dark"] body { background: var(--su-bg); color: var(--su-text); }
+
+/* Interfaz Pro (estilo CAD, Configuración → Interfaz): gris grafito, azul de
+   selección y bordes finos. <html data-ui="pro"> lo pone stores/settings.js. */
+/* Colores de íconos de la cinta y el navegador (Pro): legibles en claro y en oscuro. */
+:root[data-ui="pro"] {
+  --su-radius:        6px;
+  --pro-ico-blue:     #2b7fc4;
+  --pro-ico-yellow:   #a86b00;
+  --pro-ico-red:      #c43c30;
+  --pro-ico-green:    #23824a;
+  --pro-ico-purple:   #7c3aed;
+  --pro-ico-orange:   #d9630f;
+  --pro-ico-teal:     #0f8f8a;
+  --pro-ico-pink:     #c2367a;
+  --pro-folder:       #a87b16;
+  --pro-dim:          #66707a;
+  /* Pro claro: grises fríos, cinta blanca */
+  --su-bg:            #e7eaee;
+  --su-panel:         #f7f8fa;
+  --su-panel-2:       #eceff2;
+  --su-border:        #d3d8de;
+  --su-border-strong: #b6bec8;
+  --su-text:          #1f2329;
+  --su-text-dim:      #4c5560;
+  --su-text-faint:    #66707a;
+  --su-accent:        #1f6fb2;
+  --su-accent-soft:   #dbeaf8;
+  --pro-on-accent:    #ffffff;
+  --pro-ribbon:       #fbfcfd;
+  --pro-tabs:         #eef1f4;
+  --pro-nav:          #f3f5f7;
+}
+:root[data-ui="pro"][data-theme="dark"] {
+  --pro-ico-blue:     #7fb8f0;
+  --pro-ico-yellow:   #ffd166;
+  --pro-ico-red:      #ff8f8f;
+  --pro-ico-green:    #7fd6a8;
+  --pro-ico-purple:   #c4a7ff;
+  --pro-ico-orange:   #ffad66;
+  --pro-ico-teal:     #6fe0d8;
+  --pro-ico-pink:     #ff9ccb;
+  --pro-folder:       #d9b36a;
+  --pro-dim:          #9aa3ad;
+  --pro-on-accent:    #0c1724;
+  --su-bg:            #1b1f24;
+  --su-panel:         #262b31;
+  --su-panel-2:       #2f353c;
+  --su-border:        #3a4048;
+  --su-border-strong: #4a525c;
+  --su-text:          #e3e7eb;
+  --su-text-dim:      #aab2bb;
+  --su-text-faint:    #8b939c;
+  --su-accent:        #4c9be8;
+  --su-accent-soft:   #2c4058;
+  --pro-ribbon:       #2b3036;
+  --pro-tabs:         #22262b;
+  --pro-nav:          #22262b;
+  --pro-titlebar:     #171a1e;
+}
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea {
+  background-color: var(--su-panel); color: var(--su-text); border-color: var(--su-border);
+}
+
+/* Interfaz Pro: ventanas flotantes (Lista de cortes, Materiales, Presupuesto,
+   Ambiente, Biblioteca clásica) con el mismo estilo que el resto: encabezado
+   compacto, tablas densas y prolijas, campos chicos. */
+:root[data-ui="pro"] .fp { border-color: var(--su-border-strong); border-radius: 8px; background: var(--su-panel); }
+:root[data-ui="pro"] .fp-head { padding: 7px 10px 7px 12px; background: var(--pro-tabs); }
+:root[data-ui="pro"] .fp-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--su-text); }
+:root[data-ui="pro"] .fp-close { width: 26px; height: 26px; border-radius: 5px; }
+:root[data-ui="pro"] .fp-close:hover { background: var(--su-panel-2); }
+:root[data-ui="pro"] .fp-body { font-size: 12.5px; color: var(--su-text); }
+:root[data-ui="pro"] .fp-body table { width: 100%; border-collapse: collapse; font-size: 12px; }
+:root[data-ui="pro"] .fp-body th { position: sticky; top: 0; z-index: 1; padding: 7px 8px; background: var(--su-panel-2); border-bottom: 1px solid var(--su-border-strong);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--su-text-faint); text-align: left; white-space: nowrap; }
+:root[data-ui="pro"] .fp-body td { padding: 6px 8px; border-bottom: 1px solid var(--su-border); vertical-align: middle; }
+:root[data-ui="pro"] .fp-body tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--su-panel-2) 55%, transparent); }
+:root[data-ui="pro"] .fp-body tbody tr:hover td { background: var(--su-accent-soft); }
+:root[data-ui="pro"] .fp-body td:has(> .edit-num), :root[data-ui="pro"] .fp-body .num, :root[data-ui="pro"] .fp-body td.qty { font-family: ui-monospace, 'JetBrains Mono', monospace; text-align: right; }
+:root[data-ui="pro"] .fp-body input:not([type='checkbox']):not([type='radio']):not([type='color']), :root[data-ui="pro"] .fp-body select {
+  min-height: 28px; height: 28px; padding: 2px 7px; font-size: 12px; border-radius: 4px; background: var(--su-bg); border: 1px solid var(--su-border-strong); color: var(--su-text); }
+:root[data-ui="pro"] .fp-body button { font-size: 12px; }
+:root[data-ui="pro"] .fp-body .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--su-border); background: var(--pro-tabs); padding: 0 6px; }
+:root[data-ui="pro"] .fp-body .tabs button { min-height: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 10px 6px; color: var(--su-text-dim);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+:root[data-ui="pro"] .fp-body .tabs button.active, :root[data-ui="pro"] .fp-body .tabs button.on { border-bottom-color: var(--su-accent); color: var(--su-text); background: none; }
+:root[data-ui="pro"] .fp-body .muted, :root[data-ui="pro"] .fp-body .hint { font-size: 11.5px; color: var(--su-text-faint); }
+:root[data-ui="pro"] .fp-body h3, :root[data-ui="pro"] .fp-body h4 { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--su-text-dim); }
+:root[data-ui="pro"] .fp-body .summary, :root[data-ui="pro"] .fp-body .summary-row { font-size: 12.5px; }
+:root[data-ui="pro"] .fp-body .final { font-size: 15px; font-weight: 700; }
+:root[data-ui="pro"] .fp-body .board { border-color: var(--su-border); border-radius: 6px; background: var(--su-panel-2); }
+
+/* Interfaz Pro: pantallas Proyectos / Clientes / Materiales y precios de la app. */
+:root[data-ui="pro"] .page { background: var(--su-bg); }
+:root[data-ui="pro"] .page .wrap { max-width: 1180px; }
+:root[data-ui="pro"] .page h1 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+:root[data-ui="pro"] .page .card { border: 1px solid var(--su-border); border-radius: 8px; background: var(--su-panel); box-shadow: none; }
+:root[data-ui="pro"] .page .card h2, :root[data-ui="pro"] .page .sec-head h2, :root[data-ui="pro"] .page .card > h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--su-text-dim); }
+:root[data-ui="pro"] .page .lab { font-size: 11.5px; color: var(--su-text-dim); }
+:root[data-ui="pro"] .page .inp, :root[data-ui="pro"] .page select, :root[data-ui="pro"] .page .search {
+  min-height: 30px; height: 32px; padding: 3px 9px; font-size: 13px; border-radius: 5px; background: var(--su-bg); border: 1px solid var(--su-border-strong); color: var(--su-text); }
+:root[data-ui="pro"] .page .btn { min-height: 30px; padding: 5px 12px; font-size: 12.5px; border-radius: 6px; background: var(--su-panel-2); border: 1px solid var(--su-border-strong); color: var(--su-text); }
+:root[data-ui="pro"] .page .btn.primary { background: var(--su-accent); border-color: var(--su-accent); color: var(--pro-on-accent, #fff); font-weight: 700; }
+:root[data-ui="pro"] .page .muted { font-size: 12px; color: var(--su-text-faint); }
+:root[data-ui="pro"] .pt { border-color: var(--su-border); border-radius: 6px; }
+:root[data-ui="pro"] .pt-row { padding: 6px 10px; }
+:root[data-ui="pro"] .pt-label { font-size: 12.5px; }
+:root[data-ui="pro"] .pt-detail { font-size: 11px; font-family: ui-monospace, 'JetBrains Mono', monospace; }
+:root[data-ui="pro"] .pt-price input { height: 28px; padding: 2px 8px; font-size: 12.5px; font-family: ui-monospace, 'JetBrains Mono', monospace; background: var(--su-bg); border-color: var(--su-border-strong); }
+
+/* Interfaz Pro: ventanas (Exportar, Enviar pedido, Importar…) */
+:root[data-ui="pro"] .overlay .modal { border-radius: 10px; border-color: var(--su-border-strong); }
+:root[data-ui="pro"] .overlay .modal h3 { font-size: 15px; font-weight: 700; }
+:root[data-ui="pro"] .overlay .modal h4 { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--su-text-dim); margin: 6px 0 0; }
+:root[data-ui="pro"] .exp .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+:root[data-ui="pro"] .exp .preset { min-height: 34px; padding: 6px 10px; border-radius: 6px; font-size: 12px; text-align: left; background: var(--su-panel-2); border: 1px solid var(--su-border); color: var(--su-text); }
+:root[data-ui="pro"] .exp .preset:hover { border-color: var(--su-accent); background: var(--su-accent-soft); }
+:root[data-ui="pro"] .exp .preset.quote { grid-column: 1 / -1; border-color: var(--su-accent); }
+:root[data-ui="pro"] .exp .opt { min-height: 44px; height: auto; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; background: var(--su-panel-2); white-space: normal; }
+:root[data-ui="pro"] .exp .opt span { font-size: 11.5px; color: var(--su-text-faint); }
+:root[data-ui="pro"] .exp .opt:hover { border-color: var(--su-accent); }
+:root[data-ui="pro"] .exp .checks { border-radius: 6px; }
+:root[data-ui="pro"] .exp .chk { font-size: 12.5px; }
+:root[data-ui="pro"] .exp input, :root[data-ui="pro"] .exp select, :root[data-ui="pro"] .exp textarea { font-size: 13px; border-radius: 5px; background: var(--su-bg); border-color: var(--su-border-strong); }
+:root[data-ui="pro"] .exp .files3d { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }

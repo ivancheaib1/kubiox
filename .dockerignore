@@ -1,0 +1,20 @@
+# Contexto de build de producción (raíz): sin dependencias, compilados ni secretos.
+**/node_modules
+**/dist
+**/dev-dist
+.git
+.worktrees
+.superpowers
+.claude
+backups
+.env
+.env.*
+!.env.prod.example
+tokengitlab.txt
+acc.txt
+*.png
+*.svg
+!pwa/**/*.png
+!pwa/**/*.svg
+!dashboard/**/*.png
+!dashboard/**/*.svg

@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paneles (admin, partner y usuario). El color de acento sale del rol (AppShell
+   pone data-role en la raíz): usuario = naranja Kubiox, admin = violeta,
+   partner = turquesa. Las páginas usan siempre var(--k-accent). */
+:root {
+  --k-accent: #f15b28;
+  --k-accent-600: #d94a1c;
+  --k-accent-soft: #fff1ea;
+  --k-accent-ink: #9a3412;
+  --k-bg: #f6f4f1;
+  --k-surface: #ffffff;
+  --k-line: rgba(26, 26, 26, 0.08);
+  --k-line-strong: rgba(26, 26, 26, 0.16);
+  --k-text: #1a1a1a;
+  --k-dim: rgba(26, 26, 26, 0.62);
+  --k-faint: rgba(26, 26, 26, 0.42);
+  --k-ok: #15803d;
+  --k-ok-soft: #e8f6ec;
+  --k-warn: #b45309;
+  --k-warn-soft: #fff4dd;
+  --k-danger: #dc2626;
+  --k-danger-soft: #fdecec;
+  --k-info: #2563eb;
+  --k-info-soft: #e8f0fe;
+  --k-radius: 16px;
+  --k-shadow: 0 1px 2px rgba(26, 26, 26, 0.04), 0 10px 28px -16px rgba(26, 26, 26, 0.18);
+}
+[data-role='admin'] { --k-accent: #7c3aed; --k-accent-600: #6d28d9; --k-accent-soft: #f2ecfe; --k-accent-ink: #5b21b6; }
+[data-role='partner'] { --k-accent: #0d9488; --k-accent-600: #0f766e; --k-accent-soft: #e6f6f4; --k-accent-ink: #115e59; }
+
+@layer base {
+  body {
+    background: var(--k-bg);
+    color: var(--k-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* ---- Títulos y tarjetas ---- */
+  .k-page-title { @apply text-2xl font-extrabold tracking-tight sm:text-3xl; }
+  .k-card {
+    background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-radius); box-shadow: var(--k-shadow);
+  }
+  .k-card-pad { @apply p-5 sm:p-6; }
+
+  /* ---- Botones ---- */
+  .k-btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition disabled:cursor-default disabled:opacity-50;
+    min-height: 40px; padding: 0 16px; border-radius: 12px;
+  }
+  .k-btn-primary { @apply k-btn text-white; background: var(--k-accent); box-shadow: 0 6px 16px -8px var(--k-accent); }
+  .k-btn-primary:hover:not(:disabled) { background: var(--k-accent-600); }
+  .k-btn-ghost { @apply k-btn; background: var(--k-surface); border: 1px solid var(--k-line-strong); color: var(--k-text); }
+  .k-btn-ghost:hover:not(:disabled) { border-color: var(--k-accent); color: var(--k-accent-ink); background: var(--k-accent-soft); }
+  .k-btn-danger { @apply k-btn; background: var(--k-surface); border: 1px solid #f5c2c2; color: var(--k-danger); }
+  .k-btn-danger:hover:not(:disabled) { background: var(--k-danger-soft); }
+  .k-btn-sm { min-height: 32px; padding: 0 12px; font-size: 0.8rem; border-radius: 10px; }
+
+  /* Botón de ícono (acciones de fila: ver, editar, borrar…) */
+  .k-icon-btn {
+    @apply inline-flex items-center justify-center transition;
+    width: 34px; height: 34px; border-radius: 10px; color: var(--k-dim); background: transparent; border: 1px solid transparent;
+  }
+  .k-icon-btn:hover:not(:disabled) { color: var(--k-accent-ink); background: var(--k-accent-soft); border-color: color-mix(in srgb, var(--k-accent) 25%, transparent); }
+  .k-icon-btn.danger:hover:not(:disabled) { color: var(--k-danger); background: var(--k-danger-soft); border-color: #f5c2c2; }
+  .k-icon-btn.ok:hover:not(:disabled) { color: var(--k-ok); background: var(--k-ok-soft); border-color: #b9e3c6; }
+  .k-icon-btn:disabled { opacity: 0.35; cursor: default; }
+  .k-actions { @apply flex items-center justify-end gap-1; }
+
+  /* ---- Formularios ---- */
+  .k-input {
+    @apply w-full text-sm placeholder:text-ink/40 focus:outline-none;
+    min-height: 40px; padding: 8px 12px; border-radius: 12px; background: var(--k-surface); color: var(--k-text);
+    border: 1px solid var(--k-line-strong); transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.k-input { min-height: 80px; }
+  .k-input-sm { min-height: 32px !important; padding: 4px 28px 4px 10px !important; font-size: 0.8rem !important; border-radius: 10px !important; width: auto; }
+  .k-table-wrap { overflow-x: auto; }
+  @media (max-width: 1279px) and (min-width: 721px) { .k-col-wide { display: none; } }
+  .k-input:focus { border-color: var(--k-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-accent) 18%, transparent); }
+  .k-label { @apply mb-1 block text-xs font-semibold tracking-wide; color: var(--k-dim); }
+  .k-field { @apply flex flex-col gap-1 text-xs font-semibold; color: var(--k-dim); }
+
+  /* ---- Tablas ---- */
+  .k-table { @apply w-full text-sm; border-collapse: separate; border-spacing: 0; }
+  .k-th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider;
+    background: #faf8f6; color: var(--k-faint); border-bottom: 1px solid var(--k-line);
+  }
+  .k-td { @apply px-4 py-3 align-middle; border-top: 1px solid var(--k-line); }
+  tbody tr:first-child > .k-td { border-top: 0; }
+  tbody tr:hover > .k-td { background: #fcfbfa; }
+
+  /* ---- Insignias de estado ---- */
+  .k-badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap text-xs font-bold;
+    padding: 3px 10px; border-radius: 999px; background: #f1efec; color: var(--k-dim);
+  }
+  .k-badge.ok { background: var(--k-ok-soft); color: var(--k-ok); }
+  .k-badge.warn { background: var(--k-warn-soft); color: var(--k-warn); }
+  .k-badge.danger { background: var(--k-danger-soft); color: var(--k-danger); }
+  .k-badge.info { background: var(--k-info-soft); color: var(--k-info); }
+  .k-badge.accent { background: var(--k-accent-soft); color: var(--k-accent-ink); }
+
+  /* ---- Barra de herramientas (buscador + filtros) y estados vacíos ---- */
+  .k-toolbar { @apply mb-4 flex flex-wrap items-center gap-2; }
+  .k-search { @apply relative flex-1; min-width: 200px; max-width: 420px; }
+  .k-search .k-input { padding-left: 38px; }
+  .k-search > .k-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--k-faint); pointer-events: none; }
+  .k-empty { @apply flex flex-col items-center justify-center gap-2 px-6 py-12 text-center text-sm; color: var(--k-faint); }
+  .k-empty .k-icon { color: var(--k-accent); opacity: 0.7; }
+  .k-msg { @apply mb-4 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium; background: var(--k-info-soft); color: var(--k-info); }
+  .k-msg.error { background: var(--k-danger-soft); color: var(--k-danger); }
+  .k-msg.ok { background: var(--k-ok-soft); color: var(--k-ok); }
+  .k-msg.info { background: var(--k-info-soft, #e8f0fe); color: var(--k-info, #1d4ed8); }
+
+  /* ---- Pestañas ---- */
+  .k-tabs { @apply mb-4 flex gap-1 overflow-x-auto; border-bottom: 1px solid var(--k-line); scrollbar-width: none; flex-shrink: 0; }
+  .k-tabs::-webkit-scrollbar { display: none; }
+  .k-tab {
+    @apply -mb-px flex items-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm font-semibold;
+    color: var(--k-faint); border-bottom: 2px solid transparent;
+  }
+  .k-tab:hover { color: var(--k-text); }
+  .k-tab.on { color: var(--k-text); border-color: var(--k-accent); }
+
+  /* ---- Enlaces y marca ---- */
+  .k-link { @apply font-semibold underline decoration-1 underline-offset-4; color: var(--k-text); }
+  .k-link:hover { color: var(--k-accent); }
+  .k-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 800; color: var(--k-accent-ink); background: var(--k-accent-soft); }
+  .k-sub { display: block; font-size: 0.75rem; color: var(--k-faint); }
+  /* Interruptor: <label class="k-switch"><input type="checkbox"><span></span><b>Texto</b></label> */
+  .k-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 700; user-select: none; }
+  .k-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .k-switch > span { position: relative; flex: none; width: 44px; height: 26px; border-radius: 999px; background: #d9d5d0; transition: background 0.2s; }
+  .k-switch > span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform 0.2s cubic-bezier(.2,.8,.2,1); }
+  .k-switch input:checked + span { background: var(--k-accent); }
+  .k-switch input:checked + span::after { transform: translateX(18px); }
+  .k-switch input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-accent) 25%, transparent); }
+  .k-switch input:disabled + span { opacity: 0.5; }
+  /* Chip seleccionable (checkbox oculto): países, métodos de pago, filtros */
+  .k-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--k-line-strong); background: var(--k-surface); font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .k-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .k-chip:hover { border-color: var(--k-accent); }
+  .k-chip.on { background: var(--k-accent-soft); border-color: var(--k-accent); color: var(--k-accent-ink); }
+  .k-chip small { color: var(--k-faint); font-weight: 500; }
+  .k-chip:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-accent) 22%, transparent); }
+  .k-sec { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 800; }
+  .k-sec > .k-icon { color: var(--k-accent); }
+  /* Listas compactas (proyectos, seguimientos, historial) */
+  .k-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .k-list > li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; font-size: 0.88rem; }
+  .k-list > li:not(.k-sub):hover { background: #faf8f6; }
+  .k-list-ico { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--k-accent); background: var(--k-accent-soft); }
+  .k-list-dot { flex: none; width: 10px; height: 10px; margin: 0 11px; border-radius: 50%; }
+  .k-check { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; border: 2px solid var(--k-line-strong); color: #fff; }
+  .k-check.on { background: var(--k-ok); border-color: var(--k-ok); }
+  .k-mark { @apply relative inline-block h-5 w-5 flex-none overflow-hidden rounded-full; background: #d93a00; }
+  .k-mark::after { content: ""; @apply absolute inset-x-0 bottom-0 block h-1/2; background: rgba(0, 0, 0, 0.15); }
+}
+
+/* Tablas → tarjetas en el celular: cada fila es una tarjeta con su etiqueta
+   (data-label en cada celda). Solo para tablas con la clase k-table-cards. */
+@media (max-width: 720px) {
+  .k-table-cards thead { display: none; }
+  .k-table-cards, .k-table-cards tbody, .k-table-cards tr, .k-table-cards td { display: block; width: 100%; }
+  .k-table-cards tr { padding: 12px 14px; border-top: 1px solid var(--k-line); }
+  .k-table-cards tbody tr:first-child { border-top: 0; }
+  .k-table-cards td.k-td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .k-table-cards td.k-td[data-label]::before { content: attr(data-label); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--k-faint); text-align: left; }
+  .k-table-cards td.k-td.k-cell-main { font-size: 1rem; justify-content: flex-start; text-align: left; }
+  .k-table-cards td.k-td .k-actions { justify-content: flex-end; margin-left: auto; }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#0d0b0a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+
+  <title>Kubiox — Software de diseño de muebles a medida en 3D para carpinterías</title>
+  <meta name="description" content="Diseñá muebles a medida en 3D estirando módulos pre-hechos y enviá el presupuesto en menos de 1 hora: lista de cortes, cantos, plano de corte y archivos para CNC, automáticos. CRM incluido. Para carpinterías de Paraguay." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Kubiox" />
+  <link rel="canonical" href="https://kubiox.com/" />
+  <!-- Resumen para motores de IA (GEO): https://llmstxt.org — lo genera el backend con los planes reales -->
+  <link rel="alternate" type="text/markdown" href="https://kubiox.com/llms.txt" title="Kubiox para motores de IA" />
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kubiox" />
+  <meta property="og:title" content="Kubiox — Diseño de muebles a medida en 3D" />
+  <meta property="og:description" content="Diseñá muebles en 3D y obtené lista de cortes, plano de corte, planos de armado y presupuesto al instante. Para carpinterías." />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:url" content="https://kubiox.com/" />
+  <meta property="og:image" content="https://kubiox.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kubiox: diseño de muebles a medida en 3D" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kubiox — Diseño de muebles a medida en 3D" />
+  <meta name="twitter:description" content="Diseñá muebles en 3D y obtené lista de cortes, plano de corte y presupuesto al instante." />
+  <meta name="twitter:image" content="https://kubiox.com/og-image.png" />
+
+  <!-- Datos estructurados (schema.org): ayudan a Google y a los motores de IA a
+       entender qué es Kubiox, quién lo ofrece y dónde. El FAQPage se genera al
+       compilar desde src/content/faq.js (scripts/prerender.mjs). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kubiox.com/#org",
+        "name": "Kubiox",
+        "url": "https://kubiox.com/",
+        "logo": "https://kubiox.com/favicon.svg",
+        "email": "ventas@kubiox.com",
+        "areaServed": { "@type": "Country", "name": "Paraguay" },
+        "sameAs": ["https://www.youtube.com/@kubiox3d"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "ventas@kubiox.com",
+          "areaServed": "PY",
+          "availableLanguage": ["es"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://kubiox.com/#website",
+        "url": "https://kubiox.com/",
+        "name": "Kubiox",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://kubiox.com/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://kubiox.com/#app",
+        "name": "Kubiox",
+        "url": "https://kubiox.com/",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "Diseño de muebles y carpintería",
+        "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS (navegador / PWA)",
+        "inLanguage": "es",
+        "description": "Software web de diseño paramétrico de muebles a medida en 3D para carpinterías: módulos pre-hechos que se estiran, presupuesto para el cliente en menos de 1 hora, lista de cortes con tapacantos, optimización del corte de placas, archivos para CNC, seccionadora y canteadora, CRM y uso sin internet. Si el cliente aprueba, los cortes pueden estar listos para retirar en 24 hs.",
+        "featureList": [
+          "Diseño 3D paramétrico de muebles (bajo mesada, alacenas, placares, cajoneras, escritorios)",
+          "Lista de cortes con tapacantos y veta",
+          "Optimización del corte de placas (melamina, MDF)",
+          "Planos de armado y etiquetas de piezas",
+          "Presupuesto para el cliente en PDF",
+          "Catálogo propio de placas, tapacantos y herrajes",
+          "CRM: embudo de ventas, seguimientos y cobros",
+          "App instalable que funciona sin internet",
+          "Módulos pre-hechos y parametrizados: se estiran y se ajustan, sin diseñar pieza por pieza",
+          "Presupuesto para el cliente en menos de 1 hora (antes: 1 a 2 días)",
+          "Cotizador automático según el diseño parametrizado",
+          "Diseñador automático con inteligencia artificial",
+          "Motor 3D ultra veloz y fácil de usar",
+          "Archivos automáticos para CNC (CSV de mecanizado) y pedido de corte en formato Corte Certo",
+          "Pedido directo al partner MAVEQ S.A.: corte y canteado, cortes listos para retirar en 24 hs",
+          "Envíos con delivery a carpintería, obra o taller (costo adicional)",
+          "Carpinteros disponibles para trabajar en tu proyecto (costo adicional según proyecto)",
+          "Panel para partners: CRM integrado a las máquinas, ERP y flujo de datos XML y CSV para máquinas de corte",
+          "Precios de placas, herrajes y accesorios actualizados automáticamente"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "description": "Planes mensuales. Pago por transferencia bancaria o efectivo; activación en el día.",
+          "areaServed": "PY",
+          "url": "https://kubiox.com/#planes"
+        },
+        "publisher": { "@id": "https://kubiox.com/#org" }
+      }
+    ]
+  }
+  </script>
+  <!--FAQ_JSONLD-->
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

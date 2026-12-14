@@ -1,0 +1,44 @@
+.env
+.worktrees/
+node_modules/
+dist/
+dev-dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+.superpowers/
+
+# Token de GitLab: nunca commitear
+tokengitlab.txt
+
+# Credenciales de prueba (a veces se le pegan tokens/contraseñas reales al final): nunca commitear
+acc.txt
+
+# Respaldos de la base (producción)
+backups/
+
+# Datos privados (servidor, capturas): nunca a git ni al servidor
+Datos *
+Captura*
+
+# Certificados TLS del servidor
+certs/
+/image.png
+
+# Material privado (specs, notas, marca, scripts personales): queda en el disco, no va al repositorio
+/docs/
+/KUBAPP_Especificacion_Tecnica_Completa.md
+/herramientas skp.md
+/banneryt*
+/kubioxlogo*
+/subir-gitlab.sh
+/traer-gitlab.sh
+/desplegar-servidor.sh
+/docker-compose.kubiox-oficial.yml
+/assets/
+
+# Despliegue a producción: queda solo en el disco (y en el historial de GitLab), no en GitHub
+/docker-compose.prod.yml
+/.env.prod.example
+/subir-produccion.sh

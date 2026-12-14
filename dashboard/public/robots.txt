@@ -1,0 +1,35 @@
+# Kubiox — https://kubiox.com
+# Buscadores y motores de IA son bienvenidos en la parte pública (landing).
+# El panel (/me, /admin, /proveedor) es privado y requiere cuenta.
+
+User-agent: *
+Allow: /
+Disallow: /me
+Disallow: /admin
+Disallow: /proveedor
+Disallow: /login
+Disallow: /registro
+Disallow: /aceptar-invitacion
+Disallow: /api/
+
+# Motores de IA (GEO): permitidos explícitamente
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Disallow: /me
+Disallow: /admin
+Disallow: /proveedor
+Disallow: /api/
+
+Sitemap: https://kubiox.com/sitemap.xml
