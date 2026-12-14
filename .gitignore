@@ -42,3 +42,4 @@ certs/
 /docker-compose.prod.yml
 /.env.prod.example
 /subir-produccion.sh
+/subir-github.sh
